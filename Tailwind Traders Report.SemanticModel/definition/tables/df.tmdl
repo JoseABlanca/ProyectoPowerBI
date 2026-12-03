@@ -1,0 +1,44 @@
+table df
+	lineageTag: 31e76281-5e18-41c2-9bd5-e589d7d9bb5e
+
+	column 'Exchange ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: ec574b6c-a05d-4bb2-baed-4eba59a6ad73
+		summarizeBy: none
+		sourceColumn: Exchange ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExchangeRate
+		dataType: double
+		lineageTag: 94fc4f15-790b-4794-8b70-1b5b4349aebf
+		summarizeBy: sum
+		sourceColumn: ExchangeRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Exchange Currency'
+		dataType: string
+		lineageTag: 2ef7c10d-ecb7-4300-bec5-c0a96b0c469e
+		summarizeBy: none
+		sourceColumn: Exchange Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	partition df = m
+		mode: import
+		source =
+				let
+				    Source = Python.Execute("import pandas as pd#(lf)from io import StringIO#(lf)#(lf)data = """"""Exchange ID;ExchangeRate;Exchange Currency#(lf)1;1;USD#(lf)2;0,75;GBP#(lf)3;0,85;EUR#(lf)4;3,67;AED#(lf)5;1,3;AUD""""""#(lf)#(lf)df = pd.read_csv(StringIO(data), sep="";"")#(lf)#(lf)df"),
+				    df1 = Source{[Name="df"]}[Value],
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"Exchange ID", Int64.Type}, {"ExchangeRate", type number}, {"Exchange Currency", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

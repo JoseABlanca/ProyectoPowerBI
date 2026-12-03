@@ -1,0 +1,291 @@
+table 'Sales in USD'
+	lineageTag: 211956ff-c565-42d6-a825-2d54a1baa447
+
+	column ' OrderID '
+		formatString: 0
+		lineageTag: c09e8850-882c-4623-a981-c7cd90272d25
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ OrderID ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Customer Name   '
+		lineageTag: 9148f4ad-d419-47e0-aea8-1d40c6f4d5e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Customer Name   ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		lineageTag: 8a4015c9-eef9-41ce-9e59-05c2792a8758
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[Product Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Description'
+		lineageTag: 622da7e9-1122-46f3-97a7-7a8180b0bbd2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[Product Description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Product Price'
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: 4b5b4671-9d3d-488f-8902-ca3cea174ab7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Gross Product Price]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Per Product'
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: 3ff46707-60d9-49c9-bdd7-925739765010
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Tax Per Product]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Purchased'
+		formatString: 0
+		lineageTag: 4ad9a7ac-5130-4366-953b-0cb1c152b21c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Quantity Purchased]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Income
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: 84cef147-ed31-43ae-8f3b-a195807520e8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Income]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Tax'
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: d2cd7aa6-667f-44a2-a3f4-559c3ce75dcb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Total Tax]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Income'
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: cd5b01c7-77cf-4dc6-8af5-cf2019150540
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[Net Income]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		lineageTag: d63abe37-52c9-483c-bc31-90520522ec8b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[Product Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' SKU Number '
+		lineageTag: 7c39c5ba-19f9-4a18-b737-5cba253d4a3b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ SKU Number ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Weight '
+		lineageTag: e0600613-cb88-4081-9e01-5c9607a7d9f0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[ Weight ]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' Color  '
+		lineageTag: 2b45fee5-6d73-45c9-ae44-038947e9b82a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Color  ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Size  '
+		lineageTag: b2d34d9f-e7c1-44fd-8e4d-715fc6d5539b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Size  ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Rating'
+		formatString: #,0.00
+		lineageTag: 8ea48143-2363-4480-80fb-80fb18ab5598
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[ Rating]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Stock  '
+		formatString: 0
+		lineageTag: 7f542bdc-d12f-4980-9c5b-3f763e03285c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[ Stock  ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Country ID'
+		formatString: 0
+		lineageTag: 55f5b72f-40ca-4046-8d29-78ce75c97be6
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: Sales[ Country ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Sales Rep '
+		lineageTag: 06700d22-90c9-47ae-b62b-f05cc0599806
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Sales Rep ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' CustomerID'
+		lineageTag: f878f581-2020-4795-9f04-44c3f9eddc24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ CustomerID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Address        '
+		lineageTag: 726024b5-10c7-4098-ac00-486ef3ed826b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Address        ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Zip Code'
+		lineageTag: 7f8b2a6a-989b-4530-85b5-ae3671c31e04
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Zip Code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Phone    '
+		formatString: 0
+		lineageTag: 4ad62ee7-d78c-49b7-99b6-7cd6c9a1598b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[ Phone    ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Email            '
+		lineageTag: 7e1cfa7f-2997-4ebc-9559-61b69a3fafc1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales[ Email            ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Loyalty Points'
+		formatString: 0
+		lineageTag: a09b6c74-5986-416a-a726-6f50660d64ad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Sales[ Loyalty Points]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		lineageTag: f4514112-b63c-47b0-9354-0f4d3317c876
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Country Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		lineageTag: d91ee125-c1ef-4a67-98f9-caf1d0e0025f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Exchange Rate]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Exchange Currency'
+		lineageTag: e8b5ff0e-c674-4528-b3cd-fb09ebfb3c85
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Exchange Currency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Revenue USD'
+		lineageTag: f1fa836a-61a2-4a29-b813-56a1d621e6c2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Gross Revenue USD]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Revenue USD'
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: fdbac421-cb8f-4bd0-9cf7-8438c75c0a25
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Net Revenue USD]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column 'Total Tax USD'
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 833ad5a8-d2dc-4264-9705-cec7297de908
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total Tax USD]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	partition 'Sales in USD' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    Sales,
+				    "Country Name", RELATED(Countries[Country]),
+				    "Exchange Rate", RELATED('df'[ExchangeRate]),
+				    "Exchange Currency", RELATED('df'[Exchange Currency]),
+				    "Gross Revenue USD", [Income] * RELATED('df'[ExchangeRate]),
+				    "Net Revenue USD", [Net Income] * RELATED('df'[ExchangeRate]),
+				    "Total Tax USD", [Total Tax] * RELATED(df[ExchangeRate])
+				)
+
+	annotation PBI_Id = f90bdccf9f1843e69e4471c17667744c
+

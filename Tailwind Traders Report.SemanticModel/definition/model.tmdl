@@ -1,0 +1,27 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sales","Purchases","Countries","df"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sales
+ref table Purchases
+ref table DateTableTemplate_597a1042-dc0d-4ec0-8635-aefae8f4738e
+ref table LocalDateTable_35c3f5af-6c8a-47d3-8f8c-549d2dee3273
+ref table Countries
+ref table df
+ref table CalendarTable
+ref table LocalDateTable_46552f53-7e85-474d-81e2-2d2b77cb5b65
+ref table 'Sales in USD'
+
+ref cultureInfo es-ES
+

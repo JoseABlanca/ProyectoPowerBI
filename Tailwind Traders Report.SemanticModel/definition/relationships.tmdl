@@ -1,0 +1,37 @@
+relationship 453bba07-1916-4f71-9cea-f95037c73e0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Purchases.' Last Visited'
+	toColumn: LocalDateTable_35c3f5af-6c8a-47d3-8f8c-549d2dee3273.Date
+
+relationship AutoDetected_bd916e82-9dab-4eb2-9d8d-a107934108b4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Purchases.' OrderID '
+	toColumn: Sales.' OrderID '
+
+relationship AutoDetected_9d34e8c3-089c-4e52-8869-157e864cecc2
+	crossFilteringBehavior: bothDirections
+	fromColumn: Sales.' Country ID'
+	toColumn: Countries.'Country ID'
+
+relationship AutoDetected_92f09e1a-dc52-421a-8a4f-2878418e0e8b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: df.'Exchange ID'
+	toColumn: Countries.'Exchange ID'
+
+relationship 8d95b3e6-51ce-44d6-99f7-b4571d4d80cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CalendarTable.Date
+	toColumn: LocalDateTable_46552f53-7e85-474d-81e2-2d2b77cb5b65.Date
+
+relationship 8e928419-470f-6a12-074d-cec575c04346
+	fromColumn: Purchases.' Purchase Date'
+	toColumn: CalendarTable.Date
+
+relationship 9656eca5-4928-8a4c-d0f6-f4d41e53ba2b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Sales in USD'.' OrderID '
+	toColumn: Sales.' OrderID '
+

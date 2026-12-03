@@ -1,0 +1,86 @@
+table CalendarTable
+	lineageTag: b7d8e740-0f85-46b0-a01c-d9793b660fd6
+
+	column Date
+		formatString: General Date
+		lineageTag: 5f53ecb6-070f-404c-a222-2b5203d9d43b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 8d95b3e6-51ce-44d6-99f7-b4571d4d80cd
+			defaultHierarchy: LocalDateTable_46552f53-7e85-474d-81e2-2d2b77cb5b65.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 0673870d-01c2-4446-a7bc-71f325f305f3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 153c6009-2ce5-4455-9829-c4347b4eb4e3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 93dcd161-f6cc-4acf-ac0a-43577e5bd8a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		formatString: 0
+		lineageTag: 3e7c6240-ccc3-4478-b097-c17122c9b2f5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		formatString: 0
+		lineageTag: fbaae177-7607-4a6c-a206-0faee94ec384
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 16fd872f-cd53-465d-8616-a6273d0c40c2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CalendarTable = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				CALENDAR(DATE(2020, 1, 1), DATE(2023, 12, 31)),
+				"Year", YEAR([Date]),
+				"Month Number", MONTH([Date]),
+				"Month", FORMAT([Date], "MMMM"),
+				"Quarter", QUARTER([Date]),
+				"Weekday", WEEKDAY([Date]),
+				"Day", DAY([Date])
+				)
+
+	annotation PBI_Id = 053b2edeb5e84be7b28b04d2b81e96a3
+

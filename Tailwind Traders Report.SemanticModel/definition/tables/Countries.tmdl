@@ -1,0 +1,44 @@
+table Countries
+	lineageTag: d038d77b-7baa-4c91-9372-9745a24fcb16
+
+	column 'Country ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 867d39d4-d56c-41c3-ac32-f8196a783206
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 669dcdab-9c00-483f-b80a-00b867e26f7b
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a9ef786-e778-45d6-b7d2-54182a951b2e
+		summarizeBy: none
+		sourceColumn: Exchange ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Jose\Desktop\Proyecto Power BI\Countries.xlsx"), null, true),
+				    Countries_Sheet = Source{[Item="Countries",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Countries_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country ID", Int64.Type}, {"Country", type text}, {"Exchange ID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

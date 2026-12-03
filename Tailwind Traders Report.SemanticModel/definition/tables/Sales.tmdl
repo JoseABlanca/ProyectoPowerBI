@@ -1,0 +1,241 @@
+table Sales
+	lineageTag: c667898e-1ae6-4422-818c-67a129cef07b
+
+	column ' OrderID '
+		dataType: int64
+		formatString: 0
+		lineageTag: fccc1bd2-01d9-4bb2-9cf7-c3fe8f253c8e
+		summarizeBy: none
+		sourceColumn: " OrderID "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Customer Name   '
+		dataType: string
+		lineageTag: 554a92a1-70cb-4e8c-92a0-8a45e8cd4e6b
+		summarizeBy: none
+		sourceColumn: " Customer Name   "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 98a5a5a9-eb0c-4dcd-a1ee-64697300d01a
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Description'
+		dataType: string
+		lineageTag: d04d4c12-e80b-4551-bff9-3acf337044d3
+		summarizeBy: none
+		sourceColumn: Product Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Product Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac93be8d-bea8-4892-9e49-beeb1eb6d203
+		summarizeBy: sum
+		sourceColumn: Gross Product Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Per Product'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: c19b8f8f-4e6d-4d20-a9ff-c8e8e1f26055
+		summarizeBy: sum
+		sourceColumn: Tax Per Product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column 'Quantity Purchased'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3930fe7c-4480-4858-bc5b-81afad03bc0d
+		summarizeBy: sum
+		sourceColumn: Quantity Purchased
+
+		annotation SummarizationSetBy = Automatic
+
+	column Income
+		dataType: int64
+		formatString: 0
+		lineageTag: e4219a27-0afa-467c-8605-4f8f67873d39
+		summarizeBy: sum
+		sourceColumn: Income
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Tax'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: c65a5e12-c203-4707-885e-cbf286e43d57
+		summarizeBy: sum
+		sourceColumn: Total Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column 'Net Income'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 3709e4f2-faab-4cab-8e14-e77bc033fcb3
+		summarizeBy: sum
+		sourceColumn: Net Income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: a66146f3-369b-4d49-b485-8e10633017f0
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' SKU Number '
+		dataType: string
+		lineageTag: 7ebdfddf-b4a2-4ebb-b265-0573e15ac880
+		summarizeBy: none
+		sourceColumn: " SKU Number "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Weight '
+		dataType: double
+		lineageTag: 3c7e82bd-0418-42d5-8f72-15ebccc9e76f
+		summarizeBy: sum
+		sourceColumn: " Weight "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' Color  '
+		dataType: string
+		lineageTag: c691ef32-48aa-42b3-bede-1edd51fe4ad8
+		summarizeBy: none
+		sourceColumn: " Color  "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Size  '
+		dataType: string
+		lineageTag: 1cfdea9f-fdb8-470c-a1c3-fcd29f936356
+		summarizeBy: none
+		sourceColumn: " Size  "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Rating'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: e0d79492-077c-4cb1-83a0-0e6ccd170e0b
+		summarizeBy: sum
+		sourceColumn: " Rating"
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	column ' Stock  '
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ee1c833-da1e-41f0-a477-cd5a0b62aac3
+		summarizeBy: sum
+		sourceColumn: " Stock  "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Country ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d1676e6d-b27d-4631-9bdb-bd6a45f5d011
+		summarizeBy: none
+		sourceColumn: " Country ID"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Sales Rep '
+		dataType: string
+		lineageTag: 14f4ecf6-6f13-43a1-93dc-f248b4f96b4a
+		summarizeBy: none
+		sourceColumn: " Sales Rep "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' CustomerID'
+		dataType: string
+		lineageTag: 6683430b-2724-47ff-a71b-f3320205e4b5
+		summarizeBy: none
+		sourceColumn: " CustomerID"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Address        '
+		dataType: string
+		lineageTag: 1bf46daa-f177-40ab-8036-8195e0486fa4
+		summarizeBy: none
+		sourceColumn: " Address        "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Zip Code'
+		dataType: string
+		lineageTag: 476ab24c-6d14-47b6-b49c-4cd830066a89
+		summarizeBy: none
+		sourceColumn: " Zip Code"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Phone    '
+		dataType: int64
+		formatString: 0
+		lineageTag: aa027f52-e77b-42ad-8330-cff644441518
+		summarizeBy: sum
+		sourceColumn: " Phone    "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Email            '
+		dataType: string
+		lineageTag: 41bb83c6-7bf6-46da-8f97-24c8c52048e7
+		summarizeBy: none
+		sourceColumn: " Email            "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Loyalty Points'
+		dataType: int64
+		formatString: 0
+		lineageTag: 29c36495-1a7e-4d05-9cbc-9f0fe02e577c
+		summarizeBy: sum
+		sourceColumn: " Loyalty Points"
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Jose\Desktop\Proyecto Power BI\Tailwind-Traders-Sales.xlsx"), null, true),
+				    Sales_Sheet = Source{[Item="Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{" OrderID ", Int64.Type}, {" Customer Name   ", type text}, {"Product Name", type text}, {"Product Description", type text}, {"Gross Product Price", Int64.Type}, {"Tax Per Product", type number}, {"Quantity Purchased", Int64.Type}, {"Income", Int64.Type}, {"Total Tax", type number}, {"Net Income", type number}, {"Product Category", type text}, {" SKU Number ", type text}, {" Weight ", type number}, {" Color  ", type text}, {" Size  ", type text}, {" Rating", Int64.Type}, {" Stock  ", Int64.Type}, {" Country ID", Int64.Type}, {" Sales Rep ", type text}, {" CustomerID", type text}, {" Address        ", type text}, {" Zip Code", type any}, {" Phone    ", Int64.Type}, {" Email            ", type text}, {" Loyalty Points", Int64.Type}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type",{{" Rating", Currency.Type}, {"Total Tax", Currency.Type}, {"Net Income", Currency.Type}, {"Tax Per Product", Currency.Type}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

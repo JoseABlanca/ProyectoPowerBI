@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Tailwind Traders Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f18f2e26-82cf-4245-a0c9-41ef2a5b1664"
+  }
+}

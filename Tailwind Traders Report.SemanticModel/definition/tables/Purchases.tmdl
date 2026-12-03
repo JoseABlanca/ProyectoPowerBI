@@ -1,0 +1,108 @@
+table Purchases
+	lineageTag: 45721da8-31a6-4b8b-b9ac-618def99c77b
+
+	column PurchaseID
+		dataType: int64
+		formatString: 0
+		lineageTag: def8f219-4476-43ac-b3bb-64ae4291e022
+		summarizeBy: count
+		sourceColumn: PurchaseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Supplier          '
+		dataType: string
+		lineageTag: 1453edaa-e683-45d3-90e9-cfe1c6791d64
+		summarizeBy: none
+		sourceColumn: " Supplier          "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Last Visited'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5505e452-7ff3-4a0e-9e11-9c063cc2b8e2
+		summarizeBy: none
+		sourceColumn: " Last Visited"
+
+		variation Variation
+			isDefault
+			relationship: 453bba07-1916-4f71-9cea-f95037c73e0d
+			defaultHierarchy: LocalDateTable_35c3f5af-6c8a-47d3-8f8c-549d2dee3273.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnStatus
+		dataType: string
+		lineageTag: 7fed9026-4451-402a-9a06-cfbba587750b
+		summarizeBy: none
+		sourceColumn: ReturnStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Warranty (Months)'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4d367ec-f574-4863-ae74-744c20caedee
+		summarizeBy: sum
+		sourceColumn: " Warranty (Months)"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Purchase Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27526b67-c447-4d1b-8338-47738601df73
+		summarizeBy: none
+		sourceColumn: " Purchase Date"
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ' Return Policy (Days)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 70754538-3a60-43d9-8df8-70c43e246960
+		summarizeBy: sum
+		sourceColumn: " Return Policy (Days)"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Feedback'
+		dataType: string
+		lineageTag: e4fed7c5-dd6a-467b-8d89-0f8a11b7ff7b
+		summarizeBy: none
+		sourceColumn: " Feedback"
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' OrderID '
+		dataType: int64
+		formatString: 0
+		lineageTag: a1c165b9-f13e-4fbe-8826-e50837a4fa18
+		summarizeBy: none
+		sourceColumn: " OrderID "
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Purchases = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Jose\Desktop\Proyecto Power BI\Purchases.xlsx"), null, true),
+				    Purchases_Sheet = Source{[Item="Purchases",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Purchases_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PurchaseID", Int64.Type}, {" Supplier          ", type text}, {" Last Visited", type text}, {"ReturnStatus", type text}, {" Warranty (Months)", Int64.Type}, {" Purchase Date", type text}, {" Return Policy (Days)", Int64.Type}, {" Feedback", type text}, {" OrderID ", Int64.Type}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{" Last Visited", type date}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{" Purchase Date", type date}}, "en-US"),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type with Locale1", each ([ReturnStatus] = "Not Returned"))
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
