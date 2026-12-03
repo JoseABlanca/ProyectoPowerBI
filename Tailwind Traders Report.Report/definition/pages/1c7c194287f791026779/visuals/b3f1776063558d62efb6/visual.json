@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b3f1776063558d62efb6",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 3,
+    "height": 192,
+    "width": 384,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales in USD"
+                    }
+                  },
+                  "Property": "Beneficio anual"
+                }
+              },
+              "queryRef": "Sales in USD.Beneficio trimestral",
+              "nativeQueryRef": "Beneficio YTD",
+              "displayName": "Beneficio YTD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "20be561c2e31a8663673",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sales in USD"
+              }
+            },
+            "Property": "Beneficio anual"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
