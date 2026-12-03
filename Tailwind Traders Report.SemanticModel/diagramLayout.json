@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 749.17941566988611,
-            "y": 110.72617617427443
+            "x": 627.97676500734121,
+            "y": 794.25275258513841
           },
           "nodeIndex": "Countries",
           "nodeLineageTag": "d038d77b-7baa-4c91-9372-9745a24fcb16",
@@ -23,8 +23,8 @@
         },
         {
           "location": {
-            "x": 854,
-            "y": 433.04448811030761
+            "x": 1051.3066406134453,
+            "y": 702.2271192329365
           },
           "nodeIndex": "df",
           "nodeLineageTag": "31e76281-5e18-41c2-9bd5-e589d7d9bb5e",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 0,
-            "y": 351.95739134492362
+            "y": 7.9573913449236215
           },
           "nodeIndex": "Purchases",
           "nodeLineageTag": "45721da8-31a6-4b8b-b9ac-618def99c77b",
@@ -49,21 +49,21 @@
         },
         {
           "location": {
-            "x": 400.37645520037063,
-            "y": 70.828625652078813
+            "x": 339.37645520037063,
+            "y": 0
           },
           "nodeIndex": "Sales",
           "nodeLineageTag": "c667898e-1ae6-4422-818c-67a129cef07b",
           "size": {
-            "height": 300,
+            "height": 904,
             "width": 234
           },
           "zIndex": 4
         },
         {
           "location": {
-            "x": 0,
-            "y": 34.565322574038021
+            "x": 6,
+            "y": 479.565322574038
           },
           "nodeIndex": "CalendarTable",
           "nodeLineageTag": "b7d8e740-0f85-46b0-a01c-d9793b660fd6",
@@ -75,8 +75,8 @@
         },
         {
           "location": {
-            "x": 361.17941566988611,
-            "y": 682.76135695948085
+            "x": 1027.5700266943154,
+            "y": 74.786705738652586
           },
           "nodeIndex": "Sales in USD",
           "nodeLineageTag": "211956ff-c565-42d6-a825-2d54a1baa447",
@@ -84,11 +84,11 @@
             "height": 396,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 6
         }
       ],
       "name": "Todas las tablas",
-      "zoomValue": 100,
+      "zoomValue": 70.955543900968848,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

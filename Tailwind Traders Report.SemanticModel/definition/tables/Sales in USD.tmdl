@@ -1,6 +1,24 @@
 table 'Sales in USD'
 	lineageTag: 211956ff-c565-42d6-a825-2d54a1baa447
 
+	measure 'Profit Margen' = ```
+			sum('Sales in USD'[Net Revenue USD])/sum('Sales in USD'[Gross Revenue USD]) 
+			```
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 1a42a6e2-7705-4817-b8ae-f04e78a3ac44
+
+	measure 'Beneficio anual' = TOTALYTD(sum('Sales in USD'[Net Revenue USD]),CalendarTable[Date])
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: a94a950d-5795-44c5-98a0-2061c18fcdcf
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-ES"}
+
+	measure 'Mediana ventas' = ```
+			MEDIAN('Sales in USD'[Gross Revenue USD]) 
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0f0d8d1b-502e-428a-b685-b76aadb3650e
+
 	column ' OrderID '
 		formatString: 0
 		lineageTag: c09e8850-882c-4623-a981-c7cd90272d25
@@ -252,7 +270,7 @@ table 'Sales in USD'
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Net Revenue USD'
-		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
 		lineageTag: fdbac421-cb8f-4bd0-9cf7-8438c75c0a25
 		summarizeBy: sum
 		isNameInferred

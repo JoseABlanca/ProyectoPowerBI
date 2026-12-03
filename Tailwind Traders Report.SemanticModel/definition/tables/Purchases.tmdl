@@ -20,7 +20,7 @@ table Purchases
 
 	column ' Last Visited'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: General Date
 		lineageTag: 5505e452-7ff3-4a0e-9e11-9c063cc2b8e2
 		summarizeBy: none
 		sourceColumn: " Last Visited"
@@ -30,9 +30,9 @@ table Purchases
 			relationship: 453bba07-1916-4f71-9cea-f95037c73e0d
 			defaultHierarchy: LocalDateTable_35c3f5af-6c8a-47d3-8f8c-549d2dee3273.'Jerarquía de fechas'
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = DataType
 
-		annotation UnderlyingDateTimeDataType = Date
+		annotation SummarizationSetBy = Automatic
 
 	column ReturnStatus
 		dataType: string
@@ -53,14 +53,14 @@ table Purchases
 
 	column ' Purchase Date'
 		dataType: dateTime
-		formatString: Long Date
+		formatString: General Date
 		lineageTag: 27526b67-c447-4d1b-8338-47738601df73
 		summarizeBy: none
 		sourceColumn: " Purchase Date"
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = DataType
 
-		annotation UnderlyingDateTimeDataType = Date
+		annotation SummarizationSetBy = Automatic
 
 	column ' Return Policy (Days)'
 		dataType: int64

@@ -1,0 +1,11 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "title": {
+      "color": "#000000"
+    },
+    "label": {
+      "fontSize": 20
+    }
+  }
+}
